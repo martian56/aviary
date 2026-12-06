@@ -48,31 +48,31 @@ fun chat_flaky(req: Request) -> Response {
 fun serve_json() {
     let app = Server.new()
     app.post("/v1/chat/completions", chat_json)
-    app.listen("127.0.0.1:8351")
+    let _ = app.listen(8351)
 }
 
 fun serve_sse() {
     let app = Server.new()
     app.post("/v1/chat/completions", chat_sse)
-    app.listen("127.0.0.1:8352")
+    let _ = app.listen(8352)
 }
 
 fun serve_flaky() {
     let app = Server.new()
     app.post("/v1/chat/completions", chat_flaky)
-    app.listen("127.0.0.1:8353")
+    let _ = app.listen(8353)
 }
 
 fun serve_sse_8354() {
     let app = Server.new()
     app.post("/v1/chat/completions", chat_sse)
-    app.listen("127.0.0.1:8354")
+    let _ = app.listen(8354)
 }
 
 fun serve_sse_8355() {
     let app = Server.new()
     app.post("/v1/chat/completions", chat_sse)
-    app.listen("127.0.0.1:8355")
+    let _ = app.listen(8355)
 }
 
 // The server binds in a goroutine; give it a moment.
