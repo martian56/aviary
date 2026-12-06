@@ -1,6 +1,18 @@
 from std.test import assert_eq_str, assert_eq_int, assert_true, assert_false
 from std.json import JsonValue, parse, stringify
-from "./jsonutil" import Obj, jstr, jint, jbool, jarr, field, index, as_str, as_int_or, as_list, is_null
+from "./jsonutil" import (
+    Obj,
+    jstr,
+    jint,
+    jbool,
+    jarr,
+    field,
+    index,
+    as_str,
+    as_int_or,
+    as_list,
+    is_null,
+)
 
 fun test_obj_builds_an_object() {
     let o = Obj.new().str("name", "raven").int("count", 3).bool("ok", true).build()
