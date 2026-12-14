@@ -7,19 +7,12 @@
 import std.collections
 from std.json import JsonValue
 
-// The runtime's int to float conversion. JSON numbers are Floats in
-// std/json, and a whole-number float renders without a decimal point, so an
-// int field such as max_tokens serializes as an integer.
-extern "C" {
-    fun raven_int_to_float(x: int) -> float
-}
-
 fun jstr(s: str) -> JsonValue {
     return JsonValue.Str(s)
 }
 
 fun jint(n: int) -> JsonValue {
-    return JsonValue.Number(raven_int_to_float(n))
+    return JsonValue.Int(n)
 }
 
 fun jfloat(f: float) -> JsonValue {

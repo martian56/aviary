@@ -27,7 +27,7 @@ impl SseParser {
             if cut < 0 {
                 scanning = false
             } else {
-                let block = self.buf.substring(0, cut)
+                let block = self.buf.byte_slice(0, cut)
                 self.buf = _after_separator(self.buf, cut)
                 let data = _event_data(block)
                 if data != "" {
@@ -42,8 +42,8 @@ impl SseParser {
 // Byte offset of the first event separator (a blank line), or -1 when the
 // buffer holds no complete event yet.
 fun _event_end(buf: str) -> int {
-    let lf = buf.index_of("\n\n")
-    let crlf = buf.index_of("\r\n\r\n")
+    let lf = buf.byte_index_of("\n\n")
+    let crlf = buf.byte_index_of("\r\n\r\n")
     if lf < 0 {
         return crlf
     }
@@ -63,7 +63,7 @@ fun _after_separator(buf: str, cut: int) -> str {
     if buf.byte_at(cut) == 13 {
         sep = 4
     }
-    return buf.substring(cut + sep, buf.length())
+    return buf.byte_slice(cut + sep, buf.byte_len())
 }
 
 // The data payload of one event block: every `data:` line, prefix stripped,
