@@ -71,3 +71,14 @@ fun test_blank_events_are_skipped() {
     assert_eq_int(events.len(), 1)
     assert_eq_str(events[0], "real")
 }
+
+fun test_non_ascii_split_mid_character() {
+    let p = SseParser.new()
+    let whole = "data: héllo 日本\n\ndata: ok\n\n"
+    let first = p.feed(whole.byte_slice(0, 14))
+    assert_eq_int(first.len(), 0)
+    let rest = p.feed(whole.byte_slice(14, whole.byte_len()))
+    assert_eq_int(rest.len(), 2)
+    assert_eq_str(rest[0], "héllo 日本")
+    assert_eq_str(rest[1], "ok")
+}
